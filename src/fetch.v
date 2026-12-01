@@ -1,31 +1,31 @@
+`default_nettype none
+
 module fetch (
-    input clk,
-    input reset,
-    output [31:0] instruction,
-    output [31:0] pc_out
+    input  wire        clk,
+    input  wire        reset,
+    input  wire        stall,
+    input  wire        imem_we,
+    input  wire [6:0]  imem_waddr,
+    input  wire [31:0] imem_wdata,
+    input  wire [31:0] pc_next,
+    output wire [31:0] instruction,
+    output wire [31:0] pc_out
 );
     reg [31:0] pc;
-    // Create an array of 32 slots, each holding a 32-bit instruction
-    reg [31:0] imem [0:31]; 
+    reg [31:0] imem [0:127];
 
-    initial begin
-        // A tiny hardcoded RISC-V program
-        imem[0] = 32'h00500093; // addi x1, x0, 5  (Register 1 = 5)
-        imem[1] = 32'h00A00113; // addi x2, x0, 10 (Register 2 = 10)
-        imem[2] = 32'h002081B3; // add x3, x1, x2  (Register 3 = 1 + 2)
-        imem[3] = 32'h00000000; // nop (Do nothing)
+    always @(posedge clk) begin
+        if (imem_we)
+            imem[imem_waddr] <= imem_wdata;
     end
 
     always @(posedge clk) begin
         if (reset)
-            pc <= 32'b0;      // Start at address 0 on reset
-        else
-            pc <= pc + 4;     // Move to the next instruction
+            pc <= 32'b0;
+        else if (!stall)
+            pc <= pc_next;
     end
 
-    assign pc_out = pc;
-    
-    // Fetch the instruction. We divide PC by 4 (using pc[6:2]) 
-    // because memory arrays are word-addressable, not byte-addressable.
-    assign instruction = imem[pc[6:2]]; 
+    assign pc_out      = pc;
+    assign instruction = imem[pc[8:2]];
 endmodule
