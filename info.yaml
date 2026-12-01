@@ -4,7 +4,7 @@ project:
   discord: ""
   description: "Reprogrammable 32-bit RV32I processor with deterministic cycle-deadline stall hardware and open-drain MMIO for UART, SPI, I2C, and custom serial protocols"
   language: "Verilog"
-  clock_hz: 50000000
+  clock_hz: 25000000
   tiles: "8x4"
   top_module: "tt_um_deekshithakarnati_riscv"
   source_files:
