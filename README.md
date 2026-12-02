@@ -1,5 +1,8 @@
 # RV32I Programmable Protocol Emulator ASIC (`tt_um_deekshithakarnati_riscv`)
 
+![RV32I SoC Architecture](docs/architecture.svg)
+
+
 A reprogrammable 32-bit RISC-V (`RV32I`) protocol emulator ASIC targeting **Tiny Tapeout IHP 130nm CMOS5L (`8x4` tiles)** for the **Tiny Tapeout × Jane Street Protocol Emulator Competition**.
 
 ## Architecture Overview

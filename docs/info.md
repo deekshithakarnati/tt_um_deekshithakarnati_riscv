@@ -1,5 +1,7 @@
 ## How it works
 
+![RV32I SoC Architecture](architecture.svg)
+
 This ASIC implements a general-purpose, reprogrammable 32-bit RISC-V (`RV32I`) protocol emulator built on IHP 130nm CMOS5L (`8x4` tiles). Rather than hardcoding fixed UART, SPI, or I2C state machines, the processor pairs a full RV32I integer core (`fetch`, `decoder`, `regfile`, `alu`) with:
 
 1. **Post-Fabrication Bootloader & 512-Byte Instruction RAM (`IMEM`):** Asserting `uio_in[7]` (`prog_mode = 1`) holds the CPU in reset and streams 32-bit RV32I instructions 1 byte at a time from `ui_in[7:0]` on each rising edge of `uio_in[6]`. Dropping `uio_in[7]` to `0` starts execution at `PC = 0`.
